@@ -39,4 +39,4 @@ Dependencies (see `app/build.gradle`): zip4j, Apache Commons Compress/IO, Common
 
 ## License
 
-Personal project — no license specified.
+[MIT LICENSE](LICENSE)
