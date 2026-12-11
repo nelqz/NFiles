@@ -1,0 +1,38 @@
+// ============================================================
+// settings.gradle（项目设置）
+// ------------------------------------------------------------
+// · pluginManagement：Gradle 插件（如 AGP）从哪些仓库下载
+// · dependencyResolutionManagement：所有模块的依赖库从哪些仓库下载，
+//   AIDE+ 下载依赖时也读取这里，按从上到下的顺序查找
+// · include：项目包含的模块，新建模块后在这里加一行
+// ============================================================
+pluginManagement {
+    repositories {
+        // 阿里云镜像，国内下载更快；网络通畅时可以删掉
+        maven { url = 'https://maven.aliyun.com/repository/google' }
+        maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    // 仓库只在这里统一声明：模块的 build.gradle 里再写 repositories {} 会直接报错，
+    // 避免两处配置不一致。想在模块里单独加仓库时改成 RepositoriesMode.PREFER_PROJECT
+    // （AIDE+ 同样按这个模式决定读取哪里的仓库）
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // 阿里云镜像：google 对应 Google 官方库，public 对应 Maven Central 等公共库
+        maven { url = 'https://maven.aliyun.com/repository/google' }
+        maven { url = 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+        // GitHub 上的开源库常发布在 JitPack
+        maven { url = 'https://jitpack.io' }
+    }
+}
+
+// 项目名称（只影响 Gradle 显示，不影响包名）
+rootProject.name = 'NFiles'
+include ':app'

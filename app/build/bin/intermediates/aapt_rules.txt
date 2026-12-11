@@ -1,0 +1,27 @@
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:91
+-keep class com.n.files.AppFileProvider { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:78
+-keep class com.n.files.AppsActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:97
+-keep class com.n.files.FavoritesWidgetProvider { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:51
+-keep class com.n.files.LibraryActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:33
+-keep class com.n.files.MainActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:23
+-keep class com.n.files.NFilesApp { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:84
+-keep class com.n.files.NetworkActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:67
+-keep class com.n.files.PreviewActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:56
+-keep class com.n.files.SearchActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:62
+-keep class com.n.files.StorageAnalyzerActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:45
+-keep class com.n.files.TextEditorActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml:72
+-keep class com.n.files.VaultActivity { <init>(); }
+# Referenced at /storage/emulated/0/AppProjects/NFiles/app/src/main/res/layout/main.xml:103
+-keep class com.n.files.PullRefreshLayout { <init>(...); }
+

@@ -1,0 +1,14 @@
+清单合并（manifest-merger 31.2.2）：输入没变，沿用上次结果，0 个错误，0 个警告，50ms → /storage/emulated/0/AppProjects/NFiles/app/build/bin/merged/AndroidManifest.xml
+androidResources: noCompress=[];additional=[];ignore=[](false);locales=[];configs=[];failOnMissing=false;namespaced=false;localeConfig=false
+增量编译: 9 ms /storage/emulated/0/AppProjects/NFiles/app/build/generated/aide-resvalues/res
+增量编译: 50 ms /storage/emulated/0/AppProjects/NFiles/app/src/main/res
+aapt2 compile 56ms
+link 输入检查 34ms
+重新 link：输入有变化：新增 /storage/emulated/0/AppProjects/NFiles/app/src/debug/assets
+aapt2 call link 379ms
+aapt2 call optimize 0ms
+R 分段耗时：读主 R.txt 2ms、计算各库符号 6ms、生成并写出 116ms
+R.java: 4 个（非传递模式，约 0 KB），更新 1 个
+R: 项目使用 AGP 8，按 AGP 8 起的默认只把本模块的资源放进 com.n.files.R；代码通过它引用依赖库的资源时请改用库的 R，或在 gradle.properties 写 android.nonTransitiveRClass=false 恢复旧行为
+aapt2 生成R耗时: 131ms
+aapt2 总耗时: 0.685s

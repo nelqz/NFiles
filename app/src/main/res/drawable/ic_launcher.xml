@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Legacy (API 24-25) launcher icon and home-shortcut icon:
+  background + foreground combined into one self-contained vector.
+  Sharp-cornered white folder on the app's black bg, "N" inside.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z"
+        android:fillColor="#0A0A0A" />
+    <path
+        android:pathData="M26,36 L44,36 L52,46 L82,46 L82,84 L26,84 Z M33,50 L45,50 L51,57 L75,57 L75,77 L33,77 Z"
+        android:fillColor="#E8ECF1"
+        android:fillType="evenOdd" />
+    <path
+        android:pathData="M39,55 L44.5,55 L44.5,73 L39,73 Z M62,55 L67.5,55 L67.5,73 L62,73 Z M44.5,55 L50,55 L62,73 L56.5,73 Z"
+        android:fillColor="#E8ECF1" />
+</vector>

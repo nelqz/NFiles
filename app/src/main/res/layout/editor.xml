@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Toolbar -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingLeft="4dp" android:paddingRight="10dp">
+
+            <ImageButton
+                android:id="@+id/edBack"
+                android:layout_width="42dp" android:layout_height="42dp"
+                android:src="@drawable/ic_arrow_left"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside"
+                android:contentDescription="Back" />
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/edTitle"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary" android:textSize="16sp"
+                    android:textStyle="bold" android:maxLines="1" android:ellipsize="middle"
+                    android:text="Editor" />
+                <TextView
+                    android:id="@+id/edMeta"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/text_muted" android:textSize="11sp"
+                    android:maxLines="1" android:ellipsize="middle" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/edUndo"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_undo"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Undo" />
+            <ImageButton
+                android:id="@+id/edRedo"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_redo"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Redo" />
+            <ImageButton
+                android:id="@+id/edMore"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_dots"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Editor options" />
+
+            <TextView
+                android:id="@+id/edSave"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:paddingLeft="18dp" android:paddingRight="18dp"
+                android:paddingTop="9dp" android:paddingBottom="9dp"
+                android:background="@drawable/bg_primary"
+                android:text="Save"
+                android:textColor="@color/on_accent" android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/stroke" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/edGutterWrap"
+                android:layout_width="46dp" android:layout_height="match_parent"
+                android:background="#12161B">
+                <TextView
+                    android:id="@+id/edGutter"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:paddingTop="14dp" android:paddingRight="8dp"
+                    android:gravity="top|end"
+                    android:textColor="@color/text_muted" android:textSize="14sp"
+                    android:fontFamily="monospace" />
+            </FrameLayout>
+
+            <EditText
+                android:id="@+id/edInput"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:paddingLeft="10dp" android:paddingRight="16dp"
+                android:paddingTop="14dp" android:paddingBottom="24dp"
+                android:gravity="top|start"
+                android:textColor="@color/text_primary"
+                android:textColorHighlight="#33E8ECF1"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:imeOptions="flagNoEnterAction|flagNoExtractUi"
+                android:scrollbars="vertical"
+                android:fadingEdgeLength="0dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/edProgress"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+</FrameLayout>

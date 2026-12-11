@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="com.n.files" android:versionCode="1" android:versionName="1.0">
+
+	<uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+
+	<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+
+	<uses-permission android:name="android.permission.INTERNET"/>
+
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+
+	<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"/>
+
+	<application android:name=".NFilesApp" android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:label="@string/app_name" android:theme="@style/AppTheme" android:requestLegacyExternalStorage="true" android:resizeableActivity="true" android:debuggable="true">
+
+		<activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden" android:label="@string/app_name">
+
+			<intent-filter>
+
+				<action android:name="android.intent.action.MAIN"/>
+
+				<category android:name="android.intent.category.LAUNCHER"/>
+
+			</intent-filter>
+
+		</activity>
+
+		<activity android:name=".TextEditorActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize" android:label="Text Editor"/>
+
+		<activity android:name=".LibraryActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:label="Library"/>
+
+		<activity android:name=".SearchActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden" android:label="Search"/>
+
+		<activity android:name=".StorageAnalyzerActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:label="Storage analyzer"/>
+
+		<activity android:name=".PreviewActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:label="Preview"/>
+
+		<activity android:name=".VaultActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize" android:label="Vault"/>
+
+		<activity android:name=".AppsActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize" android:label="Installed apps"/>
+
+		<activity android:name=".NetworkActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize" android:label="Network"/>
+
+		<provider android:name=".AppFileProvider" android:authorities="com.n.files.files" android:exported="false" android:grantUriPermissions="true"/>
+
+		<receiver android:name=".FavoritesWidgetProvider" android:exported="false" android:label="Favorites">
+
+			<intent-filter>
+
+				<action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+
+			</intent-filter>
+
+			<meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_favorites_info"/>
+
+		</receiver>
+
+	</application>
+
+</manifest>

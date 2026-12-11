@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingLeft="4dp" android:paddingRight="12dp">
+            <ImageButton
+                android:id="@+id/netBack"
+                android:layout_width="42dp" android:layout_height="42dp"
+                android:src="@drawable/ic_arrow_left"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Back" />
+            <LinearLayout
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/netTitle"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary" android:textSize="17sp"
+                    android:textStyle="bold" android:maxLines="1" android:ellipsize="end"
+                    android:text="Network" />
+                <TextView
+                    android:id="@+id/netSub"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/text_muted" android:textSize="11sp"
+                    android:maxLines="1" android:ellipsize="middle"
+                    android:text="Not connected" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/netUpload"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:paddingTop="8dp" android:paddingBottom="8dp"
+                android:background="@drawable/bg_shape"
+                android:textColor="@color/text_primary" android:textSize="13sp"
+                android:textStyle="bold" android:text="Upload"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/netAction"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:paddingTop="8dp" android:paddingBottom="8dp"
+                android:background="@drawable/bg_shape"
+                android:textColor="@color/danger" android:textSize="13sp"
+                android:textStyle="bold" android:text="Disconnect"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/stroke" />
+
+        <!-- Connection form -->
+        <LinearLayout
+            android:id="@+id/netForm"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_margin="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_shape"
+            android:padding="14dp">
+
+            <EditText
+                android:id="@+id/netHost"
+                android:layout_width="match_parent" android:layout_height="46dp"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:hint="Host or IP (e.g. 192.168.1.10)"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="14sp" android:singleLine="true"
+                android:inputType="textNoSuggestions" />
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <EditText
+                    android:id="@+id/netPort"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp"
+                    android:background="@drawable/bg_input"
+                    android:paddingLeft="14dp" android:paddingRight="14dp"
+                    android:hint="Port"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textSize="14sp" android:singleLine="true"
+                    android:inputType="number" />
+                <TextView
+                    android:id="@+id/netTypeToggle"
+                    android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:layout_marginLeft="10dp"
+                    android:gravity="center"
+                    android:paddingLeft="18dp" android:paddingRight="18dp"
+                    android:text="FTP" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/netUser"
+                android:layout_width="match_parent" android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:hint="Username"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="14sp" android:singleLine="true"
+                android:inputType="textNoSuggestions" />
+
+            <EditText
+                android:id="@+id/netPass"
+                android:layout_width="match_parent" android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:hint="Password"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="14sp" android:singleLine="true"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword" />
+
+            <LinearLayout
+                android:id="@+id/netAuthRow"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/netAuthToggle"
+                    android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:gravity="center"
+                    android:paddingLeft="16dp" android:paddingRight="16dp"
+                    android:text="Auth: Password" android:textSize="13sp" android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/netKeyBtn"
+                    android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:layout_marginLeft="10dp"
+                    android:gravity="center"
+                    android:paddingLeft="16dp" android:paddingRight="16dp"
+                    android:background="@drawable/bg_shape"
+                    android:textColor="@color/text_primary"
+                    android:text="Choose key file" android:textSize="13sp" android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/netConnect"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:background="@drawable/bg_primary"
+                android:text="Connect"
+                android:textColor="@color/on_accent" android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1">
+            <ListView
+                android:id="@+id/netList"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="@null" android:dividerHeight="0dp"
+                android:scrollbars="none"
+                android:cacheColorHint="@android:color/transparent" />
+            <ProgressBar
+                android:id="@+id/netProgress"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/netEmpty"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="32dp"
+                android:textColor="@color/text_muted" android:textSize="14sp"
+                android:text="Enter server details and tap Connect.\nFTP 21 · SFTP 22 · SMB 445 · WebDAV 80" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

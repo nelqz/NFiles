@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingLeft="4dp" android:paddingRight="4dp">
+            <ImageButton
+                android:id="@+id/pvBack"
+                android:layout_width="42dp" android:layout_height="42dp"
+                android:src="@drawable/ic_arrow_left"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Back" />
+            <LinearLayout
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/pvTitle"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary" android:textSize="16sp"
+                    android:textStyle="bold" android:maxLines="1" android:ellipsize="middle" />
+                <TextView
+                    android:id="@+id/pvMeta"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/text_muted" android:textSize="11sp"
+                    android:maxLines="1" android:ellipsize="middle" />
+            </LinearLayout>
+            <ImageButton
+                android:id="@+id/pvShare"
+                android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@drawable/ic_share"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Share" />
+            <ImageButton
+                android:id="@+id/pvExternal"
+                android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@drawable/ic_external"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside" android:contentDescription="Open with external app" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/stroke" />
+
+        <FrameLayout
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/pvImage"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <VideoView
+                android:id="@+id/pvVideo"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/pvAudioBox"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center"
+                android:padding="28dp"
+                android:visibility="gone">
+                <ImageView
+                    android:layout_width="72dp" android:layout_height="72dp"
+                    android:src="@drawable/ic_file" />
+                <TextView
+                    android:id="@+id/pvAudioTitle"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textColor="@color/text_primary" android:textSize="16sp"
+                    android:textStyle="bold" android:maxLines="2" android:gravity="center" />
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <ImageButton
+                        android:id="@+id/pvPrevSong"
+                        android:layout_width="44dp" android:layout_height="44dp"
+                        android:src="@drawable/ic_chevron_left"
+                        android:background="@drawable/bg_shape"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Previous track" />
+                    <ImageButton
+                        android:id="@+id/pvPlay"
+                        android:layout_width="52dp" android:layout_height="52dp"
+                        android:src="@drawable/ic_play"
+                        android:background="@drawable/bg_shape"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Play or pause" />
+                    <SeekBar
+                        android:id="@+id/pvSeek"
+                        android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="12dp" android:layout_marginRight="12dp" />
+                    <ImageButton
+                        android:id="@+id/pvNextSong"
+                        android:layout_width="44dp" android:layout_height="44dp"
+                        android:layout_marginRight="12dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:background="@drawable/bg_shape"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Next track" />
+                    <TextView
+                        android:id="@+id/pvTime"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/text_muted" android:textSize="12sp"
+                        android:text="0:00" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/pvPdf"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:background="#FFFFFF"
+                android:visibility="gone" />
+
+            <WebView
+                android:id="@+id/pvWeb"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="#171717"
+                android:visibility="gone" />
+
+            <ScrollView
+                android:id="@+id/pvTextScroll"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/pvText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    android:textColor="@color/text_primary" android:textSize="15sp"
+                    android:lineSpacingMultiplier="1.15" />
+            </ScrollView>
+
+            <LinearLayout
+                android:id="@+id/pvPdfBar"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="18dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="6dp" android:paddingRight="6dp"
+                android:paddingTop="4dp" android:paddingBottom="4dp"
+                android:visibility="gone">
+                <ImageButton
+                    android:id="@+id/pvPrevPage"
+                    android:layout_width="44dp" android:layout_height="40dp"
+                    android:src="@drawable/ic_chevron_left"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="centerInside" android:contentDescription="Previous page" />
+                <TextView
+                    android:id="@+id/pvPageLabel"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp" android:layout_marginRight="8dp"
+                    android:textColor="@color/text_primary" android:textSize="13sp"
+                    android:text="1 / 1" />
+                <ImageButton
+                    android:id="@+id/pvNextPage"
+                    android:layout_width="44dp" android:layout_height="40dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="centerInside" android:contentDescription="Next page" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/pvProgress"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+</FrameLayout>

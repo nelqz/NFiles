@@ -1,0 +1,16 @@
+// ============================================================
+// 根目录 build.gradle（项目级构建脚本）
+// ------------------------------------------------------------
+// 这里只登记各模块要用到的 Gradle 插件及其版本，apply false 表示
+// “只登记、不在根目录应用”；模块的 build.gradle 里再用 plugins { id '...' } 应用。
+//
+// · AIDE+ 内置构建不会下载或运行这些插件，版本号只在电脑 Android Studio
+//   或终端里用真实 Gradle 构建时生效。
+// · AGP 8.13.0 需要 Gradle 8.13 以上、JDK 17 以上（见 gradle/wrapper/gradle-wrapper.properties）。
+// · 仓库地址统一写在 settings.gradle 里。
+// ============================================================
+plugins {
+    // Android Gradle 插件（AGP）：应用模块 / 库模块
+    id 'com.android.application' version '8.13.0' apply false
+    id 'com.android.library' version '8.13.0' apply false
+}

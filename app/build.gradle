@@ -1,0 +1,64 @@
+// ============================================================
+// app/build.gradle（模块级构建脚本）
+// ------------------------------------------------------------
+// AIDE+ 不运行 Gradle，而是直接读取本文件，只认识字面量写法：
+//   可以：minSdk = 26、namespace = 'com.example'、implementation 'group:name:版本'
+//   不行：自定义函数、if 判断、读取环境变量等需要执行脚本才知道结果的写法
+// 也可以在“模块属性”页面可视化修改这些配置，文件里的注释会保留。
+// ============================================================
+plugins {
+    // Android 应用模块；改成 com.android.library 即为库模块
+    id 'com.android.application'
+}
+
+android {
+    // 命名空间：R 类、BuildConfig 所在的包名，新版 AGP 必须写在这里
+    namespace = 'com.n.files'
+    // 编译用的 Android SDK 版本（36 = Android 16）
+    compileSdk = 36
+
+    defaultConfig {
+        // 应用 ID：手机上区分应用的唯一标识，可以与 namespace 不同
+        applicationId = 'com.n.files'
+        // 最低支持的系统版本（21 = Android 5.0）
+        minSdk = 24
+        // 目标系统版本，一般与 compileSdk 相同
+        // 这里保持 34：targetSdk 35 起系统强制全面屏显示（edge-to-edge），
+        // 内容会延伸到状态栏下面，需要自行处理窗口边距后再调高
+        targetSdk = 34
+        // versionCode：整数，每次发布都要比上次大；versionName：显示给用户的版本名
+        versionCode = 1
+        versionName = '1.0'
+    }
+
+    // Java 语法版本
+    // · AIDE+ 的 ECJ 编译器最高支持 Java 23（不写 compileOptions 时默认 23）
+    // · 用真实 Gradle 构建时受 JDK 限制，JDK 17 最高写 VERSION_17
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        // AIDE+ 只读取 release 构建类型的配置
+        release {
+            // 代码混淆与压缩（R8）；开启后增量构建失效，打包会变慢
+            minifyEnabled = false
+            // 移除未使用的资源，需要同时开启 minifyEnabled
+            shrinkResources = false
+            // 混淆规则：内置优化规则 + 模块自己的 proguard-rules.pro
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation 'net.lingala.zip4j:zip4j:2.11.5'
+    implementation 'org.apache.commons:commons-compress:1.26.0'
+    implementation 'commons-io:commons-io:2.15.1'
+    implementation 'commons-net:commons-net:3.10.0'
+    implementation 'com.jcraft:jsch:0.1.55'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'eu.agno3.jcifs:jcifs-ng:2.1.10'
+}
